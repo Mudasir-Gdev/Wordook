@@ -2,6 +2,7 @@
 import { Routes, Route } from "react-router-dom";
 import HomePage from './pages/public/HomePage';
 import BuyerDashboard from './pages/buyer/BuyerDashboard';
+import SellerDashboard from './pages/seller/SellerDashboard';
 
 function Home() {
   return <h>Welcome to Wordook</h>;
@@ -19,7 +20,7 @@ function Buyerdashboard() {
   return <h1>Buyer Dashboard</h1>;
 }
 
-function SellerDashboard() {
+function Sellerdashboard() {
   return <h1>Seller Dashboard</h1>;
 }
 

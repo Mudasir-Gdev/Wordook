@@ -3,7 +3,8 @@ import Navbar from '../../components/navigation/Navbar';
 import BookCard from '../../components/navigation/BookCard';
 import Footer from '../../components/navigation/Footer';
 import AuthModal from '../../components/auth/AuthModal';
-import '../../Styles/HomePage.css';
+import { useAuth } from '../../context/AuthContext';
+import '../../Styles/Homepage.css';
 
 const SAMPLE_BOOKS = [
   { id: 1, title: 'Clean Code', author: 'Robert C. Martin', condition: 'Used', price: 1450, category: 'Programming', isNewArrival: false },
@@ -17,10 +18,10 @@ const SAMPLE_BOOKS = [
 const TABS = ['Top Selling', 'New Arrivals', 'Used Books', 'All Books'];
 
 export default function HomePage() {
+  const { user, login, logout } = useAuth();
   const [activeTab, setActiveTab] = useState('Top Selling');
   const [cart, setCart] = useState([]);
   const [searchFilter, setSearchFilter] = useState({ category: 'All', query: '' });
-  const [user, setUser] = useState(null);
   const [authModal, setAuthModal] = useState({ open: false, mode: 'login' });
 
   const handleAddToCart = (book, qty) => {
@@ -66,7 +67,7 @@ export default function HomePage() {
         onSearch={setSearchFilter}
         user={user}
         onOpenAuth={(mode) => setAuthModal({ open: true, mode })}
-        onLogout={() => setUser(null)}
+        onLogout={logout}
       />
 
       <nav className="filter-tabs-bar">
@@ -120,7 +121,7 @@ export default function HomePage() {
         isOpen={authModal.open}
         initialMode={authModal.mode}
         onClose={() => setAuthModal((prev) => ({ ...prev, open: false }))}
-        onAuthSuccess={(loggedInUser) => setUser(loggedInUser)}
+        onAuthSuccess={(loggedInUser) => login(loggedInUser)}
       />
     </div>
   );

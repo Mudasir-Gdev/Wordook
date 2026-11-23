@@ -1,10 +1,10 @@
 import { useState } from 'react';
-import { Link } from 'react-router-dom';
-import Navbar from '../../components/navigation/Navbar';
+import { Link, useNavigate } from 'react-router-dom';
+import DashboardNavbar from '../../components/navigation/DashboardNavbar';
 import Footer from '../../components/navigation/Footer';
+import { useAuth } from '../../context/AuthContext';
 import '../../Styles/BuyerDashboard.css';
 
-// Mock data shaped identically to future MySQL API responses
 const MOCK_ORDERS = [
   { id: 'WDK-1042', bookTitle: 'Clean Code (Used)', seller: 'Ali Book Corner', total: 1450, status: 'Delivered', date: '2026-11-18' },
   { id: 'WDK-1049', bookTitle: 'The Pragmatic Programmer', seller: 'TechReads PK', total: 2200, status: 'Shipped', date: '2026-11-21' },
@@ -17,12 +17,15 @@ const MOCK_WISHLIST = [
 ];
 
 export default function BuyerDashboard() {
+  const { user, login } = useAuth();
+  const navigate = useNavigate();
+
   const [activeTab, setActiveTab] = useState('overview');
   const [orders] = useState(MOCK_ORDERS);
   const [wishlist, setWishlist] = useState(MOCK_WISHLIST);
   const [profile, setProfile] = useState({
-    fullName: 'Muhammad Mudasir',
-    email: 'mudasir@wordook.com',
+    fullName: user?.name || 'Muhammad Mudasir',
+    email: user?.email || 'mudasir@wordook.com',
     phone: '0300-1234567',
     city: 'Multan',
     address: 'House 14, Block B, Bosan Road, Multan',
@@ -31,8 +34,18 @@ export default function BuyerDashboard() {
 
   const handleProfileSave = (e) => {
     e.preventDefault();
+    if (user) {
+      login({ ...user, name: profile.fullName });
+    }
     setSavedMessage('Delivery profile updated.');
     setTimeout(() => setSavedMessage(''), 3000);
+  };
+
+  const handleActivateSeller = () => {
+    if (user) {
+      login({ ...user, isSeller: true });
+    }
+    navigate('/seller/dashboard');
   };
 
   const removeFromWishlist = (id) => {
@@ -41,16 +54,9 @@ export default function BuyerDashboard() {
 
   return (
     <div className="buyer-dashboard">
-      <Navbar
-        cartCount={0}
-        onSearch={() => {}}
-        user={{ name: profile.fullName, role: 'buyer' }}
-        onOpenAuth={() => {}}
-        onLogout={() => {}}
-      />
+      <DashboardNavbar />
 
       <div className="dashboard-container">
-        {/* Left Sidebar */}
         <aside className="buyer-sidebar">
           <div className="buyer-profile-brief">
             <h3>{profile.fullName}</h3>
@@ -89,7 +95,6 @@ export default function BuyerDashboard() {
           </nav>
         </aside>
 
-        {/* Right Content Area */}
         <main className="dashboard-main">
           {activeTab === 'overview' && (
             <>
@@ -249,7 +254,6 @@ export default function BuyerDashboard() {
                 </div>
               </form>
 
-              {/* Dual-Role Upgrade Callout */}
               <div className="seller-upgrade-box">
                 <div>
                   <strong style={{ color: '#2b6777' }}>Have used books to sell?</strong>
@@ -257,9 +261,14 @@ export default function BuyerDashboard() {
                     Activate seller privileges on your existing Wordook account without creating a second login.
                   </p>
                 </div>
-                <Link to="/seller/dashboard" className="btn-primary-action" style={{ textDecoration: 'none', whiteSpace: 'nowrap' }}>
-                  Switch / Activate Seller
-                </Link>
+                <button
+                  type="button"
+                  onClick={handleActivateSeller}
+                  className="btn-primary-action"
+                  style={{ whiteSpace: 'nowrap' }}
+                >
+                  {user?.isSeller ? 'Go to Seller Dashboard' : 'Activate Seller Mode'}
+                </button>
               </div>
             </div>
           )}
