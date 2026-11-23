@@ -1,32 +1,44 @@
-import { useEffect, useState } from "react";
+
 import { Routes, Route } from "react-router-dom";
-import api from "./services/api";
+import HomePage from './pages/public/HomePage';
+import BuyerDashboard from './pages/buyer/BuyerDashboard';
 
 function Home() {
-  const [message, setMessage] = useState("Connecting...");
+  return <h>Welcome to Wordook</h>;
+}
 
-  useEffect(() => {
-    api.get("/db-test")
-      .then((response) => {
-        setMessage(response.data.message);
-      })
-      .catch(() => {
-        setMessage("Backend connection failed");
-      });
-  }, []);
+function Login() {
+  return <h1>Login Page</h1>;
+}
 
-  return (
-    <div>
-      <h1>Welcome to Wordook</h1>
-      <p>{message}</p>
-    </div>
-  );
+function Register() {
+  return <h1>Registration Page</h1>;
+}
+
+function Buyerdashboard() {
+  return <h1>Buyer Dashboard</h1>;
+}
+
+function SellerDashboard() {
+  return <h1>Seller Dashboard</h1>;
 }
 
 function App() {
   return (
     <Routes>
-      <Route path="/" element={<Home />} />
+      {/* Public pages */}
+      <Route path="/" element={<HomePage />} />
+      <Route path="/login" element={<Login />} />
+      <Route path="/register" element={<Register />} />
+
+      {/* Buyer pages */}
+     <Route path="/buyer/dashboard" element={<BuyerDashboard />} />
+
+      {/* Seller pages */}
+      <Route
+        path="/seller/dashboard"
+        element={<SellerDashboard />}
+      />
     </Routes>
   );
 }

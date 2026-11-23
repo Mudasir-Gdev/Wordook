@@ -1,0 +1,234 @@
+.buyer-dashboard {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--color-bg-light, #f2f2f2);
+}
+
+.dashboard-container {
+  max-width: 1200px;
+  width: 100%;
+  margin: 28px auto;
+  padding: 0 20px;
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  gap: 24px;
+  flex: 1;
+}
+
+/* --- SIDEBAR --- */
+.buyer-sidebar {
+  background-color: var(--color-surface, #ffffff);
+  border: 1px solid var(--color-secondary, #c8d8e4);
+  border-radius: 10px;
+  padding: 18px;
+  height: fit-content;
+}
+
+.buyer-profile-brief {
+  padding-bottom: 14px;
+  margin-bottom: 14px;
+  border-bottom: 1px solid var(--color-secondary, #c8d8e4);
+}
+
+.buyer-profile-brief h3 {
+  font-size: 1.05rem;
+  color: var(--color-primary, #2b6777);
+}
+
+.buyer-profile-brief p {
+  font-size: 0.82rem;
+  color: var(--color-text-muted, #5f6c7b);
+}
+
+.sidebar-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.sidebar-btn {
+  text-align: left;
+  background: transparent;
+  border: none;
+  padding: 10px 12px;
+  border-radius: 6px;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--color-text-dark, #1c2833);
+  cursor: pointer;
+  transition: all 0.18s;
+}
+
+.sidebar-btn:hover {
+  background-color: var(--color-bg-light, #f2f2f2);
+}
+
+.sidebar-btn.active {
+  background-color: var(--color-primary, #2b6777);
+  color: var(--color-surface, #ffffff);
+}
+
+/* --- MAIN PANEL --- */
+.dashboard-main {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 16px;
+}
+
+.stat-card {
+  background-color: var(--color-surface, #ffffff);
+  border: 1px solid var(--color-secondary, #c8d8e4);
+  border-radius: 10px;
+  padding: 18px;
+}
+
+.stat-card span {
+  font-size: 0.82rem;
+  color: var(--color-text-muted, #5f6c7b);
+  font-weight: 600;
+}
+
+.stat-card h4 {
+  font-size: 1.5rem;
+  color: var(--color-primary, #2b6777);
+  margin-top: 6px;
+}
+
+.panel-card {
+  background-color: var(--color-surface, #ffffff);
+  border: 1px solid var(--color-secondary, #c8d8e4);
+  border-radius: 10px;
+  padding: 20px;
+}
+
+.panel-card h2 {
+  font-size: 1.2rem;
+  color: var(--color-primary, #2b6777);
+  margin-bottom: 16px;
+}
+
+/* --- ORDERS TABLE --- */
+.orders-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.orders-table th {
+  text-align: left;
+  padding: 10px 12px;
+  background-color: var(--color-bg-light, #f2f2f2);
+  color: var(--color-text-dark, #1c2833);
+  border-bottom: 1px solid var(--color-secondary, #c8d8e4);
+}
+
+.orders-table td {
+  padding: 12px;
+  border-bottom: 1px solid var(--color-secondary, #c8d8e4);
+}
+
+.status-pill {
+  font-size: 0.76rem;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 999px;
+}
+
+.status-pill.delivered {
+  background-color: #dcfce7;
+  color: #166534;
+}
+
+.status-pill.shipped {
+  background-color: var(--color-secondary, #c8d8e4);
+  color: var(--color-primary, #2b6777);
+}
+
+.status-pill.pending {
+  background-color: #fef3c7;
+  color: #92400e;
+}
+
+/* --- WISHLIST & PROFILE --- */
+.wishlist-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 16px;
+}
+
+.wishlist-item {
+  border: 1px solid var(--color-secondary, #c8d8e4);
+  border-radius: 8px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.profile-form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.profile-form .full-width {
+  grid-column: 1 / -1;
+}
+
+.profile-form label {
+  display: block;
+  font-size: 0.83rem;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.profile-form input,
+.profile-form textarea {
+  width: 100%;
+  padding: 9px 12px;
+  border: 1px solid var(--color-secondary, #c8d8e4);
+  border-radius: 6px;
+  font-size: 0.92rem;
+}
+
+.btn-primary-action {
+  background-color: var(--color-accent, #52ab98);
+  color: #ffffff;
+  border: none;
+  padding: 10px 18px;
+  border-radius: 6px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-primary-action:hover {
+  background-color: var(--color-accent-hover, #429180);
+}
+
+.seller-upgrade-box {
+  margin-top: 20px;
+  padding: 16px;
+  background-color: var(--color-bg-light, #f2f2f2);
+  border: 1px dashed var(--color-primary, #2b6777);
+  border-radius: 8px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+
+@media (max-width: 768px) {
+  .dashboard-container {
+    grid-template-columns: 1fr;
+  }
+  .profile-form {
+    grid-template-columns: 1fr;
+  }
+}
